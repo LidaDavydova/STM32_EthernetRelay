@@ -1,0 +1,5 @@
+../Core/HttpLogger/logger.c:23:6:Logger_SetServer	1
+../Core/HttpLogger/logger.c:28:15:connect_to_server	3
+../Core/HttpLogger/logger.c:46:6:log_message	8
+../Core/HttpLogger/logger.c:87:6:log_printf	7
+../Core/HttpLogger/logger.c:114:6:Logger_Process	2

@@ -1,0 +1,4 @@
+../Core/DahuaEvents/md5.c:93:20:body	64	static
+../Core/DahuaEvents/md5.c:200:6:MD5_Init	16	static
+../Core/DahuaEvents/md5.c:211:6:MD5_Update	40	static
+../Core/DahuaEvents/md5.c:245:6:MD5_Final	24	static
