@@ -1,0 +1,9 @@
+../Core/Ethernet/eth_w5500.c:25:13:W5500_Select	1
+../Core/Ethernet/eth_w5500.c:26:13:W5500_Unselect	1
+../Core/Ethernet/eth_w5500.c:28:16:W5500_ReadByte	1
+../Core/Ethernet/eth_w5500.c:34:13:W5500_WriteByte	1
+../Core/Ethernet/eth_w5500.c:39:6:ETH_W5500_Init	1
+../Core/Ethernet/eth_w5500.c:60:6:ETH_W5500_SetNetInfo	1
+../Core/Ethernet/eth_w5500.c:65:6:ETH_W5500_GetNetInfo	1
+../Core/Ethernet/eth_w5500.c:69:6:ETH_W5500_Tick	1
+../Core/Ethernet/eth_w5500.c:74:6:ETH_W5500_PrintNetInfo	2

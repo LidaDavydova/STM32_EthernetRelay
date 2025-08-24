@@ -1,3 +1,4 @@
+"./Core/CheckRAMSize/check_RAM_size.o"
 "./Core/DahuaEvents/client.o"
 "./Core/DahuaEvents/digest.o"
 "./Core/DahuaEvents/hash.o"
@@ -6,6 +7,7 @@
 "./Core/DahuaEvents/parse.o"
 "./Core/DahuaEvents/server.o"
 "./Core/Ethernet/W5500/w5500.o"
+"./Core/Ethernet/eth_w5500.o"
 "./Core/Ethernet/socket.o"
 "./Core/Ethernet/wizchip_conf.o"
 "./Core/HttpLogger/logger.o"

@@ -21,8 +21,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
- /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/wizchip_conf.h \
- /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/W5500/w5500.h \
+ ../Core/Ethernet/eth_w5500.h ../Core/Ethernet/wizchip_conf.h \
+ ../Core/Ethernet/W5500/w5500.h ../Core/Ethernet/wizchip_conf.h \
  ../Core/Inc/socket_server.h ../Core/DahuaEvents/http_digest.h \
  ../Core/Inc/relay.h ../Core/HttpLogger/logger.h
 ../Core/Inc/main.h:
@@ -48,8 +48,10 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
-/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/wizchip_conf.h:
-/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/W5500/w5500.h:
+../Core/Ethernet/eth_w5500.h:
+../Core/Ethernet/wizchip_conf.h:
+../Core/Ethernet/W5500/w5500.h:
+../Core/Ethernet/wizchip_conf.h:
 ../Core/Inc/socket_server.h:
 ../Core/DahuaEvents/http_digest.h:
 ../Core/Inc/relay.h:

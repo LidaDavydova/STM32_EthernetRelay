@@ -1,8 +1,6 @@
 Core/Src/web.o: ../Core/Src/web.c ../Core/Inc/web.h \
- /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/wizchip_conf.h \
- /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/W5500/w5500.h \
- /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/socket.h \
- /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/wizchip_conf.h \
+ ../Core/Ethernet/wizchip_conf.h ../Core/Ethernet/W5500/w5500.h \
+ ../Core/Ethernet/socket.h ../Core/Ethernet/wizchip_conf.h \
  ../Core/Inc/relay.h ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h \
@@ -26,10 +24,10 @@ Core/Src/web.o: ../Core/Src/web.c ../Core/Inc/web.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h
 ../Core/Inc/web.h:
-/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/wizchip_conf.h:
-/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/W5500/w5500.h:
-/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/socket.h:
-/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/Core/Ethernet/wizchip_conf.h:
+../Core/Ethernet/wizchip_conf.h:
+../Core/Ethernet/W5500/w5500.h:
+../Core/Ethernet/socket.h:
+../Core/Ethernet/wizchip_conf.h:
 ../Core/Inc/relay.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:

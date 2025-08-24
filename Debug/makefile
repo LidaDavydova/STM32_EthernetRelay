@@ -16,6 +16,7 @@ RM := rm -rf
 -include Core/Ethernet/W5500/subdir.mk
 -include Core/Ethernet/subdir.mk
 -include Core/DahuaEvents/subdir.mk
+-include Core/CheckRAMSize/subdir.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -67,8 +68,8 @@ all: main-build
 main-build: EthernetRelay.elf secondary-outputs
 
 # Tool invocations
-EthernetRelay.elf EthernetRelay.map: $(OBJS) $(USER_OBJS) /media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "EthernetRelay.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"/media/data/stm32/STM32CubeIDE/workspace_1.18.1/w5500_v1/STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="EthernetRelay.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+EthernetRelay.elf EthernetRelay.map: $(OBJS) $(USER_OBJS) /media/data/stm32/STM32CubeIDE/workspace_1.18.1/EthernetRelay/STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "EthernetRelay.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"/media/data/stm32/STM32CubeIDE/workspace_1.18.1/EthernetRelay/STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="EthernetRelay.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

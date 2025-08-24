@@ -89,6 +89,9 @@ void HardFault_Handler(void)
   while (1)
   {
     /* USER CODE BEGIN W1_HardFault_IRQn 0 */
+	  // Мигаем аварийным сигналом
+	  GPIOB->ODR ^= GPIO_ODR_ODR0;
+	  for (volatile int i = 0; i < 1000000; i++);
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }

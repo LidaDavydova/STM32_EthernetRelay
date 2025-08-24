@@ -23,6 +23,7 @@ C_DEPS :=
 
 # Every subdirectory with source files must be described here
 SUBDIRS := \
+Core/CheckRAMSize \
 Core/DahuaEvents \
 Core/Ethernet/W5500 \
 Core/Ethernet \

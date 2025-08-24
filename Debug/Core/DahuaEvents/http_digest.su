@@ -3,5 +3,5 @@
 ../Core/DahuaEvents/http_digest.c:119:12:extract_quoted	56	static
 ../Core/DahuaEvents/http_digest.c:154:12:send_all	24	static
 ../Core/DahuaEvents/http_digest.c:167:12:recv_once	24	static
-../Core/DahuaEvents/http_digest.c:180:6:http_digest_init	24	static
-../Core/DahuaEvents/http_digest.c:193:22:http_digest_process	3064	static
+../Core/DahuaEvents/http_digest.c:179:6:http_digest_init	24	static
+../Core/DahuaEvents/http_digest.c:192:22:http_digest_process	3064	static

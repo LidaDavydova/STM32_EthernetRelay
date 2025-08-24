@@ -166,10 +166,9 @@ static int send_all(uint8_t sock, const char *buf, uint16_t len)
 /* Read available data into buffer (simple, blocking-ish with small timeout). Returns bytes read or negative. */
 static int recv_once(uint8_t sock, uint8_t *buf, uint16_t bufsize)
 {
-    log_printf("RECV_ONCE: trying to recv %d bytes\n", bufsize);
+    LOGI("RECV_ONCE: trying to recv %d bytes\n", bufsize);
 
     uint8_t sock_status = getSn_SR(sock);
-    log_printf("RECV_ONCE: socket status = 0x%02x\n", sock_status);
 
     int r = recv(sock, buf, bufsize);
     return r;
@@ -196,17 +195,14 @@ http_digest_status_t http_digest_process(void)
     int len;
     int ret;
 
-    log_printf("s_state: %d\n", s_state);
-
     switch (s_state)
     {
     case HTTP_STATE_CONNECT:
-        log_printf("HTTP_STATE_CONNECT\n");
         if (socket(s_sock, Sn_MR_TCP, 0, 0) != s_sock) {
             return HTTP_DIGEST_RETRY;
         }
         if (connect(s_sock, s_ip, s_port) == SOCK_OK) {
-        	log_printf("HTTP_STATE_CONNECT: sock connected\n");
+        	LOGD("HTTP_STATE_CONNECT: sock connected\n");
             s_state = HTTP_STATE_SEND_REQ;
         }
         return HTTP_DIGEST_OK;
@@ -221,21 +217,18 @@ http_digest_status_t http_digest_process(void)
             "Connection: keep-alive\r\n"
             "\r\n",
             s_url, s_ip[0], s_ip[1], s_ip[2], s_ip[3]);
-        log_printf("HTTP_STATE_SEND_REQ before send: %s\n", buf);
         if (send_all(s_sock, buf, strlen(buf)) < 0)
             return HTTP_DIGEST_ERROR;
-        log_printf("HTTP_STATE_SEND_REQ after send\n");
         s_state = HTTP_STATE_WAIT_RESP;
         return HTTP_DIGEST_OK;
 
     case HTTP_STATE_WAIT_RESP:
         len = recv_once(s_sock, (uint8_t *)buf, sizeof(buf) - 1);
         Logger_Process();
-        log_printf("HTTP_STATE_WAIT_RESP buf: %s\n", buf);
         if (len > 0) {
             buf[len] = 0;
             if (strstr(buf, "HTTP/1.1 200")) {
-				log_printf("SUCCESS: Already connected! Starting stream...\n");
+            	LOGI("SUCCESS: Already connected! Starting stream...\n");
 				s_state = HTTP_STATE_STREAM;
 				return HTTP_DIGEST_OK;
 			}
@@ -268,7 +261,7 @@ http_digest_status_t http_digest_process(void)
 			   }
 		   }
            else if (strstr(buf, "HTTP/1.1") && strstr(buf, "200")) {
-				log_printf("Connected successfully, switching to stream mode\n");
+        	   LOGI("Connected successfully, switching to stream mode\n");
 				s_state = HTTP_STATE_STREAM;
            }
         }
@@ -279,27 +272,24 @@ http_digest_status_t http_digest_process(void)
     	for(volatile int i = 0; i < 500000; i++);
         if (socket(s_sock, Sn_MR_TCP, 0, 0) != s_sock)
             return HTTP_DIGEST_RETRY;
-        log_printf("HTTP_STATE_RECONNECT: Socket created, attempting connection\n");
         for(volatile int i = 0; i < 200000; i++);
 
         uint8_t connect_result = connect(s_sock, s_ip, s_port);
-        log_printf("HTTP_STATE_RECONNECT: connect() returned: 0x%02x\n", connect_result);
 
         if (connect_result == SOCK_OK) {
             s_state = HTTP_STATE_STREAM;
         	return HTTP_DIGEST_OK;
 		} else {
-			log_printf("HTTP_STATE_RECONNECT: Connection failed with result 0x%02x\n", connect_result);
 			return HTTP_DIGEST_RETRY;
 		}
 
     case HTTP_STATE_SEND_AUTH:
     	Logger_Process();
-    	log_printf("HTTP_STATE_SEND_AUTH\n");
+    	LOGD("HTTP_STATE_SEND_AUTH\n");
     	char result[1024];
     	digest_client_generate_header(&d, result, sizeof (result));
 
-    	log_printf("result: %s\n", result);
+    	LOGD("result: %s\n", result);
 
 
         snprintf(buf, sizeof(buf),
@@ -317,31 +307,30 @@ http_digest_status_t http_digest_process(void)
         close(s_sock);
 
 		if (socket(s_sock, Sn_MR_TCP, 0, 0) != s_sock) {
-		   log_printf("Failed to create socket\n");
+		   LOGE("Failed to create socket\n");
 		   return HTTP_DIGEST_ERROR;
 		}
 
 		if (connect(s_sock, s_ip, s_port) != SOCK_OK) {
-		   log_printf("Failed to connect socket\n");
+		   LOGE("Failed to connect socket\n");
 		   close(s_sock);
 		   return HTTP_DIGEST_RETRY;
 		}
 
 
-    	log_printf("SENDING REQUEST: %s\n", buf);
+		LOGD("SENDING REQUEST: %s\n", buf);
 
     	if (send_all(s_sock, buf, strlen(buf)) < 0) {
-			log_printf("Send failed after reconnect\n");
+    		LOGE("Send failed after reconnect\n");
 			close(s_sock);
 			return HTTP_DIGEST_ERROR;
 		}
 
-		log_printf("s_state = HTTP_STATE_STREAM\n");
 		s_state = HTTP_STATE_STREAM;
 		break;
 
     case HTTP_STATE_STREAM:
-    	log_printf("HTTP_STATE_STREAM: start streaming...\n");
+    	LOGI("HTTP_STATE_STREAM: start streaming...\n");
 
     	char recv_buf[3000];
     	int recv_len;
@@ -353,14 +342,14 @@ http_digest_status_t http_digest_process(void)
     		process_stream_chunk(recv_buf, recv_len);
     	}
     	else if (recv_len == 0) {
-    	    log_printf("STREAM: peer closed connection\n");
+    		LOGI("STREAM: peer closed connection\n");
     	    close(s_sock);
     	    s_state = HTTP_STATE_RECONNECT;
     	}
     	else {
     	    uint8_t st = getSn_SR(s_sock);
     	    if (st == SOCK_CLOSE_WAIT || st == SOCK_CLOSED) {
-    	        log_printf("STREAM: socket closed by peer\n");
+    	    	LOGI("STREAM: socket closed by peer\n");
     	        close(s_sock);
     	        s_state = HTTP_STATE_RECONNECT;
     	    }

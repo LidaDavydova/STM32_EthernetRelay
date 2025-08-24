@@ -1,11 +1,5 @@
-../Core/Src/main.c:74:6:W5500_Select	8	static
-../Core/Src/main.c:79:6:W5500_Unselect	8	static
-../Core/Src/main.c:84:6:W5500_ReadBuff	16	static
-../Core/Src/main.c:89:6:W5500_WriteBuff	16	static
-../Core/Src/main.c:94:9:W5500_ReadByte	16	static
-../Core/Src/main.c:101:6:W5500_WriteByte	16	static
-../Core/Src/main.c:126:5:main	32	static
-../Core/Src/main.c:209:6:SystemClock_Config	72	static
-../Core/Src/main.c:248:13:MX_SPI1_Init	8	static
-../Core/Src/main.c:286:13:MX_GPIO_Init	32	static
-../Core/Src/main.c:336:6:Error_Handler	4	static,ignoring_inline_asm
+../Core/Src/main.c:88:5:main	24	static
+../Core/Src/main.c:163:6:SystemClock_Config	72	static
+../Core/Src/main.c:202:13:MX_SPI1_Init	8	static
+../Core/Src/main.c:240:13:MX_GPIO_Init	32	static
+../Core/Src/main.c:290:6:Error_Handler	4	static,ignoring_inline_asm

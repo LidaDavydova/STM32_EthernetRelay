@@ -21,11 +21,13 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "wizchip_conf.h"
+#include "eth_w5500.h"
 #include "socket_server.h"
 #include "http_digest.h"
 #include "relay.h"
 #include "logger.h"
+
+//#include "wizchip_conf.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -54,54 +56,14 @@ SPI_HandleTypeDef hspi1;
 
 /* USER CODE BEGIN PV */
 
-
-wiz_NetInfo gWIZNETINFO = { .mac = {0x00, 0x08, 0xdc, 0xab, 0xcd, 0xef},
-							.ip = {192, 168, 1, 171},
-							.sn = {255, 255, 255, 0},
-							.gw = {192, 168, 1, 1},
-							.dns = {0, 0, 0, 0},
-							.dhcp = NETINFO_STATIC };
-
 uint8_t logger_server_ip[4] = {192, 168, 1, 177};
 uint16_t logger_server_port = 12345;
 
 uint8_t cam_ip[4] = {192, 168, 1, 108};
 uint8_t cam_ip_fake[4] = {192, 168, 1, 177};
+uint8_t cam_port = 80;
 char *cam_user = "admin";
 char *cam_password = "sdfSDF543";
-
-
-void W5500_Select(void)
-{
-	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
-}
-
-void W5500_Unselect(void)
-{
-	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
-}
-
-void W5500_ReadBuff(uint8_t* buff, uint16_t len)
-{
-	HAL_SPI_Receive(&hspi1, buff, len, HAL_MAX_DELAY);
-}
-
-void W5500_WriteBuff(uint8_t* buff, uint16_t len)
-{
-	HAL_SPI_Transmit(&hspi1, buff, len, HAL_MAX_DELAY);
-}
-
-uint8_t W5500_ReadByte(void)
-{
-	uint8_t byte;
-	W5500_ReadBuff(&byte, sizeof(byte));
-	return byte;
-}
-
-void W5500_WriteByte(uint8_t byte)
-{
-	W5500_WriteBuff(&byte, sizeof(byte));
-}
 
 
 /* USER CODE END PV */
@@ -126,80 +88,72 @@ static void MX_SPI1_Init(void);
 int main(void)
 {
 
-	/* USER CODE BEGIN 1 */
+  /* USER CODE BEGIN 1 */
 
-	/* USER CODE END 1 */
+  /* USER CODE END 1 */
 
-	/* MCU Configuration--------------------------------------------------------*/
+  /* MCU Configuration--------------------------------------------------------*/
 
-	/* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-	HAL_Init();
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
 
-	/* USER CODE BEGIN Init */
+  /* USER CODE BEGIN Init */
 
-	/* USER CODE END Init */
+  /* USER CODE END Init */
 
-	/* Configure the system clock */
-	SystemClock_Config();
+  /* Configure the system clock */
+  SystemClock_Config();
 
-	/* USER CODE BEGIN SysInit */
+  /* USER CODE BEGIN SysInit */
 
-	/* USER CODE END SysInit */
+  /* USER CODE END SysInit */
 
-	/* Initialize all configured peripherals */
-	MX_GPIO_Init();
-	MX_SPI1_Init();
-	/* USER CODE BEGIN 2 */
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  MX_SPI1_Init();
+  /* USER CODE BEGIN 2 */
 
 	Relay_Init();
 
-	HAL_GPIO_WritePin(RST_GPIO_Port, RST_Pin, GPIO_PIN_RESET);
-	HAL_Delay(1);
-	HAL_GPIO_WritePin(RST_GPIO_Port, RST_Pin, GPIO_PIN_SET);
-	HAL_Delay(1000);
-
-	reg_wizchip_cs_cbfunc(W5500_Select, W5500_Unselect);
-	reg_wizchip_spi_cbfunc(W5500_ReadByte, W5500_WriteByte);
-
-	uint8_t rx_tx_buff_sizes[] = {2, 2, 2, 2, 2, 2, 2, 2};
-
-	wizchip_init(rx_tx_buff_sizes, rx_tx_buff_sizes);
-
-	wizchip_setnetinfo(&gWIZNETINFO);
-
-	ctlnetwork(CN_SET_NETINFO, (void*) &gWIZNETINFO);
+	ETH_W5500_Init();
 	HAL_Delay(500);
+	ETH_W5500_Tick();
 
 	// Initialize logger
 	Logger_SetServer(logger_server_ip, logger_server_port);
-	log_printf("Hi from STM32\n");
 
+	LOGI("Hi from stm32\n");
+	Logger_Process();
 
-    http_digest_init(CLIENT_SOCKET, cam_ip, 80,
-        "/cgi-bin/eventManager.cgi?action=attach&codes=%5BTrafficJunction%5D",
-        cam_user, cam_password);
+	ETH_W5500_PrintNetInfo();
+
+	http_digest_init(CLIENT_SOCKET, cam_ip, cam_port,
+		"/cgi-bin/eventManager.cgi?action=attach&codes=%5BTrafficJunction%5D",
+		cam_user, cam_password);
+
 //    http_digest_init(CLIENT_SOCKET, cam_ip_fake, 5000,
 //           "/",
 //           cam_user, cam_password);
+//
 
 
-    log_printf("http_digest_init...\n");
+  /* USER CODE END 2 */
 
-	/* USER CODE END 2 */
-
-	/* Infinite loop */
-	/* USER CODE BEGIN WHILE */
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
 	while (1)
 	{
-	/* USER CODE END WHILE */
-	/* USER CODE BEGIN 3 */
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
 		http_digest_status_t err = http_digest_process();
 		if (err != HTTP_DIGEST_OK)
-			log_printf("http_digest_process() finished in the loop: %d\n", err);
+			LOGE("http_digest_process() finished in the loop: %d\n", err);
+
+
 		Logger_Process();
-		HAL_Delay(1);
 	}
-	/* USER CODE END 3 */
+  /* USER CODE END 3 */
 }
 
 /**
