@@ -1,7 +1,4 @@
 ../Core/DahuaEvents/parse.c:18:1:_dgst_get_val	4
-../Core/DahuaEvents/parse.c:48:1:_check_string	3
-../Core/DahuaEvents/parse.c:67:1:_crop_sentence	1
-../Core/DahuaEvents/parse.c:85:1:_split_string_by_comma	7
-../Core/DahuaEvents/parse.c:126:1:_tokenize_sentence	10
-../Core/DahuaEvents/parse.c:183:1:parse_digest	12
-../Core/DahuaEvents/parse.c:239:1:parse_validate_attributes	9
+../Core/DahuaEvents/parse.c:48:1:_check_string	2
+../Core/DahuaEvents/parse.c:183:1:parse_digest	27
+../Core/DahuaEvents/parse.c:239:1:parse_validate_attributes	8

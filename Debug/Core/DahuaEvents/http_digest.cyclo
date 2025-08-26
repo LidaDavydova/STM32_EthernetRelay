@@ -1,7 +1,5 @@
-../Core/DahuaEvents/http_digest.c:40:13:process_stream_chunk	13
-../Core/DahuaEvents/http_digest.c:91:14:find_header_value	13
-../Core/DahuaEvents/http_digest.c:119:12:extract_quoted	12
-../Core/DahuaEvents/http_digest.c:154:12:send_all	3
 ../Core/DahuaEvents/http_digest.c:167:12:recv_once	1
+../Core/DahuaEvents/http_digest.c:154:12:send_all.constprop	3
+../Core/DahuaEvents/http_digest.c:119:12:extract_quoted.isra	11
 ../Core/DahuaEvents/http_digest.c:179:6:http_digest_init	1
-../Core/DahuaEvents/http_digest.c:192:22:http_digest_process	27
+../Core/DahuaEvents/http_digest.c:192:22:http_digest_process	46

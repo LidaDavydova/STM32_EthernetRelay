@@ -26,11 +26,9 @@
 #include "http_digest.h"
 #include "relay.h"
 #include "logger.h"
-
-//#include "wizchip_conf.h"
-
 #include <stdio.h>
 #include <string.h>
+#include "config.h"
 
 /* USER CODE END Includes */
 
@@ -56,14 +54,17 @@ SPI_HandleTypeDef hspi1;
 
 /* USER CODE BEGIN PV */
 
-uint8_t logger_server_ip[4] = {192, 168, 1, 177};
+uint8_t logger_server_ip[4] = {192, 168, 10, 2};
 uint16_t logger_server_port = 12345;
 
-uint8_t cam_ip[4] = {192, 168, 1, 108};
-uint8_t cam_ip_fake[4] = {192, 168, 1, 177};
-uint8_t cam_port = 80;
-char *cam_user = "admin";
-char *cam_password = "sdfSDF543";
+//uint8_t logger_server_ip[4] = {192, 168, 1, 177};
+//uint16_t logger_server_port = 12345;
+
+//uint8_t cam_ip[4] = {192, 168, 1, 108};
+uint8_t cam_ip_fake[4] = {192, 168, 10, 2};
+//uint8_t cam_port = 80;
+//char *cam_user = "admin";
+//char *cam_password = "sdfSDF543";
 
 
 /* USER CODE END PV */
@@ -98,6 +99,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
+  init_config();
 
   /* USER CODE END Init */
 
@@ -127,13 +129,14 @@ int main(void)
 
 	ETH_W5500_PrintNetInfo();
 
-	http_digest_init(CLIENT_SOCKET, cam_ip, cam_port,
-		"/cgi-bin/eventManager.cgi?action=attach&codes=%5BTrafficJunction%5D",
-		cam_user, cam_password);
+	HAL_Delay(5000);
+//	http_digest_init(CLIENT_SOCKET, cam_ip, cam_port,
+//		"/cgi-bin/eventManager.cgi?action=attach&codes=%5BTrafficJunction%5D",
+//		cam_user, cam_password);
 
-//    http_digest_init(CLIENT_SOCKET, cam_ip_fake, 5000,
-//           "/",
-//           cam_user, cam_password);
+    http_digest_init(CLIENT_SOCKET, cam_ip_fake, 5000,
+           "/",
+		   device_config.camera_login, device_config.camera_password);
 //
 
 

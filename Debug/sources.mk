@@ -27,6 +27,7 @@ Core/CheckRAMSize \
 Core/DahuaEvents \
 Core/Ethernet/W5500 \
 Core/Ethernet \
+Core/HttpConfig \
 Core/HttpLogger \
 Core/Src \
 Core/Startup \

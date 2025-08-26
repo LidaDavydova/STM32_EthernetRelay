@@ -10,6 +10,7 @@
 "./Core/Ethernet/eth_w5500.o"
 "./Core/Ethernet/socket.o"
 "./Core/Ethernet/wizchip_conf.o"
+"./Core/HttpConfig/config.o"
 "./Core/HttpLogger/logger.o"
 "./Core/Src/main.o"
 "./Core/Src/relay.o"

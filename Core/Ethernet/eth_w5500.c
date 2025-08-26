@@ -8,7 +8,7 @@
 #include "eth_w5500.h"
 #include "logger.h"
 #include "main.h"      // GPIO для CS/RST
-//#include "stm32f1xx_hal.h"  // HAL SPI
+#include "config.h"
 
 extern SPI_HandleTypeDef hspi1;
 
@@ -20,6 +20,21 @@ static wiz_NetInfo gWIZNETINFO = {
     .dns  = {8, 8, 8, 8},
     .dhcp = NETINFO_STATIC
 };
+
+
+void update_gWIZNETINFO_from_device_config(void) {
+    for (int i = 0; i < 6; i++) {
+        gWIZNETINFO.mac[i] = device_config.mac[i];
+    }
+    for (int i = 0; i < 4; i++) {
+        gWIZNETINFO.ip[i] = device_config.ip[i];
+        gWIZNETINFO.sn[i] = device_config.sn[i];
+        gWIZNETINFO.gw[i] = device_config.gw[i];
+        gWIZNETINFO.dns[i] = device_config.dns[i];
+    }
+    gWIZNETINFO.dhcp = device_config.dhcp; // Assigned at runtime
+}
+
 
 /* --- Callbacks --- */
 static void W5500_Select(void)   { HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET); }
@@ -37,6 +52,7 @@ static void W5500_WriteByte(uint8_t byte) {
 
 /* --- Public API --- */
 void ETH_W5500_Init(void) {
+	update_gWIZNETINFO_from_device_config();;
     // Reset chip
     HAL_GPIO_WritePin(RST_GPIO_Port, RST_Pin, GPIO_PIN_RESET);
     HAL_Delay(1);

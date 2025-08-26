@@ -1,7 +1,5 @@
-../Core/DahuaEvents/http_digest.c:40:13:process_stream_chunk	64	static
-../Core/DahuaEvents/http_digest.c:91:14:find_header_value	56	static
-../Core/DahuaEvents/http_digest.c:119:12:extract_quoted	56	static
-../Core/DahuaEvents/http_digest.c:154:12:send_all	24	static
-../Core/DahuaEvents/http_digest.c:167:12:recv_once	24	static
-../Core/DahuaEvents/http_digest.c:179:6:http_digest_init	24	static
-../Core/DahuaEvents/http_digest.c:192:22:http_digest_process	3064	static
+../Core/DahuaEvents/http_digest.c:167:12:recv_once	16	static
+../Core/DahuaEvents/http_digest.c:154:12:send_all.constprop	24	static
+../Core/DahuaEvents/http_digest.c:119:12:extract_quoted.isra	24	static
+../Core/DahuaEvents/http_digest.c:179:6:http_digest_init	4	static
+../Core/DahuaEvents/http_digest.c:192:22:http_digest_process	3096	static

@@ -13,6 +13,7 @@ RM := rm -rf
 -include Core/Startup/subdir.mk
 -include Core/Src/subdir.mk
 -include Core/HttpLogger/subdir.mk
+-include Core/HttpConfig/subdir.mk
 -include Core/Ethernet/W5500/subdir.mk
 -include Core/Ethernet/subdir.mk
 -include Core/DahuaEvents/subdir.mk

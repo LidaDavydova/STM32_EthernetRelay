@@ -35,7 +35,7 @@ static char scan_buf[SCAN_BUF];
 static int scan_len = 0;
 
 
-static int in_whitelist = 0;   // global or static inside file
+static int in_whitelist = 0;
 
 static void process_stream_chunk(const char *data, int len) {
     for (int i = 0; i < len; i++) {
@@ -73,8 +73,8 @@ static void process_stream_chunk(const char *data, int len) {
                     }
                     plate[j] = '\0';
 
-                    log_printf("WhiteList Plate detected: %s\n", plate);
-                    Relay_On();
+                    LOGI("WhiteList Plate detected: %s\n", plate);
+                    Relay_Off();
 
                     // reset state after success
                     in_whitelist = 0;
@@ -159,7 +159,6 @@ static int send_all(uint8_t sock, const char *buf, uint16_t len)
         if (ret <= 0) return -1;
         sent += ret;
     }
-    log_printf("send_all: %d\n", sent);
     return sent;
 }
 
@@ -167,8 +166,6 @@ static int send_all(uint8_t sock, const char *buf, uint16_t len)
 static int recv_once(uint8_t sock, uint8_t *buf, uint16_t bufsize)
 {
     LOGI("RECV_ONCE: trying to recv %d bytes\n", bufsize);
-
-    uint8_t sock_status = getSn_SR(sock);
 
     int r = recv(sock, buf, bufsize);
     return r;
@@ -193,7 +190,6 @@ http_digest_status_t http_digest_process(void)
 {
     static char buf[HTTP_BUF_SIZE];
     int len;
-    int ret;
 
     switch (s_state)
     {
